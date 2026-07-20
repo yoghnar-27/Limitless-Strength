@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 380 90" width="380" height="90" fill="none">
+  <!-- Brand Wordmark: LIMITLESS -->
+  <text x="190" y="52" text-anchor="middle" font-family="'Bebas Neue', 'Impact', sans-serif" font-size="62" font-weight="900" fill="#E83D2B" letter-spacing="2.5">LIMITLESS</text>
+
+  <!-- Tagline: STRENGTH with Tapered Red Lines -->
+  <g transform="translate(0, 5)">
+    <!-- Left Tapered Line -->
+    <polygon points="20,70 120,68 120,72" fill="#E83D2B"/>
+    <!-- Center Text -->
+    <text x="190" y="77" text-anchor="middle" font-family="'Inter', 'Arial Black', sans-serif" font-size="18" font-weight="900" fill="#F5F5F5" letter-spacing="6">STRENGTH</text>
+    <!-- Right Tapered Line -->
+    <polygon points="360,70 260,68 260,72" fill="#E83D2B"/>
+  </g>
+</svg>
