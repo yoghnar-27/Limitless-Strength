@@ -1,5 +1,5 @@
 /**
- * Main Application Logic - Limitless Strength
+ * Main Application Logic - Limitless Strength Multi-Branch Website
  */
 document.addEventListener('DOMContentLoaded', () => {
   // 1. Populate Centralized Config Data across DOM
@@ -19,21 +19,6 @@ document.addEventListener('DOMContentLoaded', () => {
       }
     });
 
-    // Address strings & Directions link
-    document.querySelectorAll('[data-config="address"]').forEach(el => {
-      el.textContent = GYM_CONFIG.address.full;
-    });
-
-    document.querySelectorAll('[data-config="address-short"]').forEach(el => {
-      el.textContent = `${GYM_CONFIG.address.street}, ${GYM_CONFIG.address.area}, ${GYM_CONFIG.address.city}`;
-    });
-
-    document.querySelectorAll('[data-config="directions"]').forEach(el => {
-      if (el.tagName === 'A') {
-        el.href = GYM_CONFIG.contact.mapsDirectionsUrl;
-      }
-    });
-
     // Operating Hours
     document.querySelectorAll('[data-config="hours-weekday"]').forEach(el => {
       el.textContent = GYM_CONFIG.hours.weekday;
@@ -42,9 +27,57 @@ document.addEventListener('DOMContentLoaded', () => {
     document.querySelectorAll('[data-config="hours-sunday"]').forEach(el => {
       el.textContent = GYM_CONFIG.hours.sunday;
     });
+
+    // Initialize Default Active Branch (Gandhi Nagar)
+    switchBranch('gandhinagar');
   }
 
-  // 2. Header Scroll Class & Mobile Navigation Drawer
+  // 2. Dual-Branch Location Switcher Functionality
+  function switchBranch(branchKey) {
+    if (!GYM_CONFIG || !GYM_CONFIG.branches || !GYM_CONFIG.branches[branchKey]) return;
+    const branch = GYM_CONFIG.branches[branchKey];
+
+    // Update Tab Buttons
+    document.querySelectorAll('.branch-tab-btn').forEach(btn => {
+      if (btn.getAttribute('data-branch') === branchKey) {
+        btn.classList.add('active');
+      } else {
+        btn.classList.remove('active');
+      }
+    });
+
+    // Update Address Text
+    const addressEl = document.getElementById('branch-address-text');
+    if (addressEl) addressEl.textContent = branch.fullAddress;
+
+    const shortAddressEl = document.getElementById('branch-address-short');
+    if (shortAddressEl) shortAddressEl.textContent = branch.shortAddress;
+
+    const nameEl = document.getElementById('branch-name-text');
+    if (nameEl) nameEl.textContent = branch.name;
+
+    // Update Directions Button URL
+    const directionsBtn = document.getElementById('branch-directions-btn');
+    if (directionsBtn) directionsBtn.href = branch.mapsDirectionsUrl;
+
+    // Update WhatsApp Button URL for specific branch
+    const whatsappBtn = document.getElementById('branch-whatsapp-btn');
+    if (whatsappBtn) whatsappBtn.href = branch.whatsappLink;
+
+    // Update Map Iframe Frame Source
+    const mapIframe = document.getElementById('branch-map-iframe');
+    if (mapIframe) mapIframe.src = branch.mapsEmbedUrl;
+  }
+
+  // Bind Branch Tab Click Events
+  document.querySelectorAll('.branch-tab-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const branchKey = btn.getAttribute('data-branch');
+      switchBranch(branchKey);
+    });
+  });
+
+  // 3. Header Scroll Class & Mobile Navigation Drawer
   const header = document.querySelector('.site-header');
   const mobileToggle = document.querySelector('.mobile-toggle');
   const mobileDrawer = document.querySelector('.mobile-drawer');
@@ -82,7 +115,7 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   });
 
-  // 3. FAQ Accordion Toggle
+  // 4. FAQ Accordion Toggle
   const faqItems = document.querySelectorAll('.faq-item');
   faqItems.forEach(item => {
     const questionBtn = item.querySelector('.faq-question');
@@ -95,7 +128,7 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   });
 
-  // 4. Scroll Reveal Animations (IntersectionObserver)
+  // 5. Scroll Reveal Animations (IntersectionObserver)
   const revealElements = document.querySelectorAll('.reveal-on-scroll');
   const revealObserver = new IntersectionObserver((entries, observer) => {
     entries.forEach(entry => {
@@ -108,7 +141,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
   revealElements.forEach(el => revealObserver.observe(el));
 
-  // 5. Hero Parallax Subtle Scroll Effect (respects prefers-reduced-motion)
+  // 6. Hero Parallax Scroll Effect
   const heroImg = document.querySelector('.hero-bg-image');
   const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
