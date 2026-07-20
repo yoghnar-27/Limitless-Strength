@@ -2,39 +2,9 @@
  * Main Application Logic - Limitless Strength Multi-Branch Website
  */
 document.addEventListener('DOMContentLoaded', () => {
-  // 1. Populate Centralized Config Data across DOM
-  if (typeof GYM_CONFIG !== 'undefined') {
-    // Phone numbers and tel: protocols
-    document.querySelectorAll('[data-config="phone"]').forEach(el => {
-      el.textContent = GYM_CONFIG.contact.phone;
-      if (el.tagName === 'A') {
-        el.href = `tel:+${GYM_CONFIG.contact.phoneRaw}`;
-      }
-    });
-
-    // WhatsApp links
-    document.querySelectorAll('[data-config="whatsapp"]').forEach(el => {
-      if (el.tagName === 'A') {
-        el.href = GYM_CONFIG.contact.whatsappLink;
-      }
-    });
-
-    // Operating Hours
-    document.querySelectorAll('[data-config="hours-weekday"]').forEach(el => {
-      el.textContent = GYM_CONFIG.hours.weekday;
-    });
-
-    document.querySelectorAll('[data-config="hours-sunday"]').forEach(el => {
-      el.textContent = GYM_CONFIG.hours.sunday;
-    });
-
-    // Initialize Default Active Branch (Gandhi Nagar)
-    switchBranch('gandhinagar');
-  }
-
-  // 2. Dual-Branch Location Switcher Functionality
+  // 1. Dual-Branch Location Switcher Functionality
   function switchBranch(branchKey) {
-    if (!GYM_CONFIG || !GYM_CONFIG.branches || !GYM_CONFIG.branches[branchKey]) return;
+    if (typeof GYM_CONFIG === 'undefined' || !GYM_CONFIG.branches || !GYM_CONFIG.branches[branchKey]) return;
     const branch = GYM_CONFIG.branches[branchKey];
 
     // Update Tab Buttons
@@ -69,6 +39,36 @@ document.addEventListener('DOMContentLoaded', () => {
     if (mapIframe) mapIframe.src = branch.mapsEmbedUrl;
   }
 
+  // 2. Populate Centralized Config Data across DOM
+  if (typeof GYM_CONFIG !== 'undefined') {
+    // Phone numbers and tel: protocols
+    document.querySelectorAll('[data-config="phone"]').forEach(el => {
+      el.textContent = GYM_CONFIG.contact.phone;
+      if (el.tagName === 'A') {
+        el.href = `tel:+${GYM_CONFIG.contact.phoneRaw}`;
+      }
+    });
+
+    // WhatsApp links
+    document.querySelectorAll('[data-config="whatsapp"]').forEach(el => {
+      if (el.tagName === 'A') {
+        el.href = GYM_CONFIG.contact.whatsappLink;
+      }
+    });
+
+    // Operating Hours
+    document.querySelectorAll('[data-config="hours-weekday"]').forEach(el => {
+      el.textContent = GYM_CONFIG.hours.weekday;
+    });
+
+    document.querySelectorAll('[data-config="hours-sunday"]').forEach(el => {
+      el.textContent = GYM_CONFIG.hours.sunday;
+    });
+
+    // Initialize Default Active Branch (Gandhi Nagar)
+    switchBranch('gandhinagar');
+  }
+
   // Bind Branch Tab Click Events
   document.querySelectorAll('.branch-tab-btn').forEach(btn => {
     btn.addEventListener('click', () => {
@@ -84,15 +84,18 @@ document.addEventListener('DOMContentLoaded', () => {
   const drawerBackdrop = document.querySelector('.drawer-backdrop');
   const mobileNavLinks = document.querySelectorAll('.mobile-nav-link');
 
-  window.addEventListener('scroll', () => {
-    if (window.scrollY > 40) {
-      header.classList.add('scrolled');
-    } else {
-      header.classList.remove('scrolled');
-    }
-  });
+  if (header) {
+    window.addEventListener('scroll', () => {
+      if (window.scrollY > 40) {
+        header.classList.add('scrolled');
+      } else {
+        header.classList.remove('scrolled');
+      }
+    });
+  }
 
   function toggleMobileMenu() {
+    if (!mobileToggle || !mobileDrawer || !drawerBackdrop) return;
     mobileToggle.classList.toggle('active');
     mobileDrawer.classList.toggle('open');
     drawerBackdrop.classList.toggle('active');
@@ -109,7 +112,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
   mobileNavLinks.forEach(link => {
     link.addEventListener('click', () => {
-      if (mobileDrawer.classList.contains('open')) {
+      if (mobileDrawer && mobileDrawer.classList.contains('open')) {
         toggleMobileMenu();
       }
     });
@@ -117,24 +120,26 @@ document.addEventListener('DOMContentLoaded', () => {
 
   // 4. Section Active Link Highlighting on Scroll
   const sections = document.querySelectorAll('section[id]');
-  const navLinks = document.querySelectorAll('.nav-link');
+  const desktopNavLinks = document.querySelectorAll('.nav-links .nav-link');
 
-  const sectionObserver = new IntersectionObserver((entries) => {
-    entries.forEach(entry => {
-      if (entry.isIntersecting) {
-        const id = entry.target.getAttribute('id');
-        navLinks.forEach(link => {
-          if (link.getAttribute('href') === `#${id}`) {
-            link.classList.add('active');
-          } else {
-            link.classList.remove('active');
-          }
-        });
-      }
-    });
-  }, { threshold: 0.3 });
+  if (sections.length && desktopNavLinks.length) {
+    const sectionObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          const id = entry.target.getAttribute('id');
+          desktopNavLinks.forEach(link => {
+            if (link.getAttribute('href') === `#${id}`) {
+              link.classList.add('active');
+            } else {
+              link.classList.remove('active');
+            }
+          });
+        }
+      });
+    }, { threshold: 0.3 });
 
-  sections.forEach(sec => sectionObserver.observe(sec));
+    sections.forEach(sec => sectionObserver.observe(sec));
+  }
 
   // 5. FAQ Accordion Toggle
   const faqItems = document.querySelectorAll('.faq-item');
@@ -153,16 +158,18 @@ document.addEventListener('DOMContentLoaded', () => {
 
   // 6. Scroll Reveal Animations
   const revealElements = document.querySelectorAll('.reveal-on-scroll');
-  const revealObserver = new IntersectionObserver((entries, observer) => {
-    entries.forEach(entry => {
-      if (entry.isIntersecting) {
-        entry.target.classList.add('revealed');
-        observer.unobserve(entry.target);
-      }
-    });
-  }, { threshold: 0.15 });
+  if (revealElements.length) {
+    const revealObserver = new IntersectionObserver((entries, observer) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('revealed');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.15 });
 
-  revealElements.forEach(el => revealObserver.observe(el));
+    revealElements.forEach(el => revealObserver.observe(el));
+  }
 
   // 7. Hero Parallax Scroll Effect
   const heroImg = document.querySelector('.hero-bg-image');
