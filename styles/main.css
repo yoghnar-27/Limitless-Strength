@@ -13,9 +13,9 @@
   --surface-card: #222222;
   --surface-hover: #2B2B2B;
   
-  --accent-red: #E8482C;
+  --accent-red: #E83D2B;
   --accent-hover: #C93A22;
-  --accent-glow: rgba(232, 72, 44, 0.25);
+  --accent-glow: rgba(232, 61, 43, 0.25);
   
   --text-primary: #F5F5F5;
   --text-secondary: #D1D1D1;
@@ -23,7 +23,7 @@
   --text-dark: #0D0D0D;
   
   --border-subtle: rgba(255, 255, 255, 0.08);
-  --border-active: rgba(232, 72, 44, 0.4);
+  --border-active: rgba(232, 61, 43, 0.4);
 
   /* Typography */
   --font-heading: 'Bebas Neue', 'Impact', sans-serif;
@@ -39,7 +39,7 @@
   /* Shadows */
   --shadow-sm: 0 4px 12px rgba(0, 0, 0, 0.4);
   --shadow-card: 0 8px 24px rgba(0, 0, 0, 0.6);
-  --shadow-glow: 0 0 20px rgba(232, 72, 44, 0.35);
+  --shadow-glow: 0 0 24px rgba(232, 61, 43, 0.35);
 
   /* Transitions */
   --transition-fast: 0.2s cubic-bezier(0.16, 1, 0.3, 1);
@@ -177,7 +177,7 @@ img {
   background-color: var(--accent-red);
   color: #FFFFFF;
   border-color: var(--accent-red);
-  box-shadow: 0 4px 14px rgba(232, 72, 44, 0.3);
+  box-shadow: 0 4px 14px rgba(232, 61, 43, 0.3);
 }
 
 .btn-primary:hover {
@@ -196,7 +196,7 @@ img {
 .btn-secondary:hover {
   border-color: var(--accent-red);
   color: var(--accent-red);
-  background-color: rgba(232, 72, 44, 0.08);
+  background-color: rgba(232, 61, 43, 0.08);
   transform: translateY(-2px);
 }
 
@@ -226,7 +226,7 @@ img {
   gap: 0.5rem;
   padding: 0.4rem 0.9rem;
   border-radius: var(--radius-pill);
-  background-color: rgba(232, 72, 44, 0.12);
+  background-color: rgba(232, 61, 43, 0.12);
   border: 1px solid var(--border-active);
   color: var(--accent-red);
   font-size: 0.85rem;
@@ -242,7 +242,7 @@ img {
   font-weight: 600;
   color: #FFC107;
   background: rgba(255, 193, 7, 0.12);
-  border: 1px stroke rgba(255, 193, 7, 0.3);
+  border: 1px solid rgba(255, 193, 7, 0.3);
   border-radius: 4px;
   margin-top: 0.5rem;
 }

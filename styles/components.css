@@ -722,7 +722,7 @@
   height: 100px;
   border-radius: 50%;
   background-color: rgba(232, 61, 43, 0.15);
-  border: 2px stroke var(--accent-red);
+  border: 2px solid var(--accent-red);
   display: flex;
   align-items: center;
   justify-content: center;

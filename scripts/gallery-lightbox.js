@@ -37,7 +37,7 @@ function initGalleryLightbox() {
   });
 
   // Open Lightbox
-  galleryItems.forEach((item, index) => {
+  galleryItems.forEach((item) => {
     item.addEventListener('click', () => {
       visibleItems = Array.from(galleryItems).filter(item => item.style.display !== 'none');
       currentIndex = visibleItems.indexOf(item);
@@ -48,9 +48,12 @@ function initGalleryLightbox() {
   });
 
   function openLightbox() {
+    if (!visibleItems.length || currentIndex < 0 || currentIndex >= visibleItems.length) return;
     const img = visibleItems[currentIndex].querySelector('img');
-    lightboxImg.src = img.src;
-    lightboxImg.alt = img.alt || 'Limitless Strength Gym Photo';
+    if (img && lightboxImg) {
+      lightboxImg.src = img.src;
+      lightboxImg.alt = img.alt || 'Limitless Strength Gym Photo';
+    }
     lightboxModal.classList.add('active');
     document.body.style.overflow = 'hidden';
   }
@@ -61,11 +64,13 @@ function initGalleryLightbox() {
   }
 
   function showPrev() {
+    if (!visibleItems.length) return;
     currentIndex = (currentIndex - 1 + visibleItems.length) % visibleItems.length;
     openLightbox();
   }
 
   function showNext() {
+    if (!visibleItems.length) return;
     currentIndex = (currentIndex + 1) % visibleItems.length;
     openLightbox();
   }
