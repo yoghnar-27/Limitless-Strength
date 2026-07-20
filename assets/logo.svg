@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 80" width="360" height="80" fill="none">
+  <!-- Infinity Barbell Symbol -->
+  <g transform="translate(10, 5)">
+    <!-- Infinity loop paths -->
+    <path d="M25 32 C 12 32 6 40 6 48 C 6 56 12 64 25 64 C 38 64 45 42 55 34 C 65 26 72 32 85 32 C 98 32 104 40 104 48 C 104 56 98 64 85 64 C 72 64 65 42 55 34 C 45 26 38 32 25 32 Z" 
+          stroke="#E8482C" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+    <!-- Central Barbell Axis / Upward Arrow -->
+    <line x1="55" y1="68" x2="55" y2="10" stroke="#F5F5F5" stroke-width="5" stroke-linecap="round"/>
+    <path d="M46 20 L55 9 L64 20" stroke="#E8482C" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+    <!-- Barbell Weight Plates -->
+    <rect x="36" y="16" width="5" height="18" rx="1.5" fill="#F5F5F5"/>
+    <rect x="69" y="16" width="5" height="18" rx="1.5" fill="#F5F5F5"/>
+  </g>
+  <!-- Text Lockup -->
+  <text x="125" y="46" font-family="'Bebas Neue', 'Impact', sans-serif" font-size="44" font-weight="bold" fill="#F5F5F5" letter-spacing="2.5">LIMITLESS</text>
+  <text x="126" y="66" font-family="'Inter', sans-serif" font-size="13" font-weight="800" fill="#E8482C" letter-spacing="6">STRENGTH</text>
+</svg>
